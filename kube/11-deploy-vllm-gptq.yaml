@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-gptq
+  namespace: vllm-demo
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: vllm-gptq}}
+  template:
+    metadata: {labels: {app: vllm-gptq}}
+    spec:
+      containers:
+      - name: vllm
+        image: vllm/vllm-openai:latest
+        args: ["serve", "TheBloke/Llama-2-7B-GPTQ", "--host", "0.0.0.0", "--port", "8000",
+               "--enable-lora", "--max-loras", "4", "--quantization", "gptq", "--max-model-len", "8192"]
+        env:
+          - name: HUGGING_FACE_HUB_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: hf-token
+                key: token
+          - name: VLLM_WORKER_MULTIPROC_METHOD
+            value: spawn
+        ports:
+          - containerPort: 8000
+        resources:
+          limits:
+            nvidia.com/gpu: 1
+            cpu: "4"
+            memory: "16Gi"
+          requests:
+            nvidia.com/gpu: 1
+            cpu: "2"
+            memory: "8Gi"
+        readinessProbe:
+          httpGet: { path: /health, port: 8000 }
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: { path: /health, port: 8000 }
+          initialDelaySeconds: 20
+          periodSeconds: 10
+

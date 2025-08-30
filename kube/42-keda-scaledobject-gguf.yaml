@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: vllm-gguf-keda
+  namespace: vllm-demo
+spec:
+  scaleTargetRef:
+    name: vllm-gguf
+  pollingInterval: 15
+  cooldownPeriod: 120
+  minReplicaCount: 0
+  maxReplicaCount: 4
+  triggers:
+  - type: prometheus
+    metadata:
+      serverAddress: http://prometheus.vllm-demo.svc.cluster.local:9090
+      metricName: vllm_num_requests_waiting
+      threshold: "5"
+      query: sum(vllm:num_requests_waiting)

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+.envrc
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+dist/
+build/
+
+# Notebooks & data
+.ipynb_checkpoints/
+bench/*.csv
+bench/lm_eval_results/
+
+# Node
+node_modules/
+
+# Docker
+*.log
+
+# IDEs
+.vscode/
+.idea/
+
+# Kubernetes
+*.swp
