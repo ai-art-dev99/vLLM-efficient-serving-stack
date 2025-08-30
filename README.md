@@ -83,15 +83,5 @@ This repo includes **.github/workflows/docker-router.yml**. It builds the router
 - Ensure your repository has **Packages: write** permission for workflows (set in the workflow’s `permissions` block).
 - The image is tagged at `ghcr.io/<owner>/<repo>/vllm-router:<tag>`.
 
-## 📦 Publishing to GitHub
-```bash
-git init
-git add .
-git commit -m "init: vLLM efficient serving stack"
-git branch -M main
-git remote add origin git@github.com:<your-username>/vllm-efficient-serving.git
-git push -u origin main
-```
-
 ## 📄 License
-MIT — see [LICENSE](LICENSE).
+MIT
